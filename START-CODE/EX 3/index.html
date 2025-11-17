@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Cards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .pricing-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+        }
+
+        .card {
+            width: 300px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            color: #333;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e6ed;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            padding: 30px 25px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            border-radius: 24px 24px 0 0;
+        }
+
+        .card.basic .card-header::before {
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+        }
+
+        .card.standard .card-header::before {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .card.premium .card-header::before {
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #2d3748;
+        }
+
+        .price {
+            font-size: 38px;
+            font-weight: 800;
+            color: #2d3748;
+            margin-bottom: 4px;
+        }
+
+        .price span {
+            font-size: 16px;
+            font-weight: 500;
+            color: #718096;
+        }
+
+        .features {
+            padding: 0 30px 25px;
+        }
+
+        .features ul {
+            list-style: none;
+        }
+
+        .features li {
+            margin-bottom: 14px;
+            position: relative;
+            padding-left: 32px;
+            font-size: 15px;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+
+        .features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: #48bb78;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .features li.strikethrough {
+            text-decoration: line-through;
+            opacity: 0.5;
+            color: #a0aec0;
+        }
+
+        .features li.strikethrough::before {
+            background: #e2e8f0;
+            content: '✕';
+            color: #718096;
+        }
+
+        .btn {
+            display: block;
+            width: calc(100% - 60px);
+            margin: 0 auto 30px;
+            padding: 15px 0;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .card.basic .btn {
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            color: white;
+        }
+
+        .card.standard .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .card.premium .btn {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        @media (max-width: 768px) {
+            .pricing-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 360px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pricing-container">
+        <!-- Basic Card -->
+        <div class="card basic">
+            <div class="card-header">
+                <h3 class="card-title">BASIC</h3>
+                <div class="price">19.99$<span>/Month</span></div>
+            </div>
+            <div class="features">
+                <ul>
+                    <li>5 Projects Limit</li>
+                    <li>Basic Support (Email)</li>
+                    <li>10GB Cloud Storage</li>
+                    <li>Standard Templates</li>
+                    <li class="strikethrough">Export to PDF/Excel</li>
+                    <li class="strikethrough">Team Collaboration</li>
+                </ul>
+            </div>
+            <a href="#" class="btn">START NOW</a>
+        </div>
+
+        <!-- Standard Card -->
+        <div class="card standard">
+            <div class="card-header">
+                <h3 class="card-title">STANDARD</h3>
+                <div class="price">25.99$<span>/Month</span></div>
+            </div>
+            <div class="features">
+                <ul>
+                    <li>Unlimited Projects</li>
+                    <li>Priority Email Support</li>
+                    <li>100GB Cloud Storage</li>
+                    <li>Premium Templates</li>
+                    <li>Export to PDF/Excel</li>
+                    <li class="strikethrough">Real-time Collaboration</li>
+                </ul>
+            </div>
+            <a href="#" class="btn">START NOW</a>
+        </div>
+
+        <!-- Premium Card -->
+        <div class="card premium">
+            <div class="card-header">
+                <h3 class="card-title">PREMIUM</h3>
+                <div class="price">30.99$<span>/Month</span></div>
+            </div>
+            <div class="features">
+                <ul>
+                    <li>Unlimited Everything</li>
+                    <li>24/7 Phone & Chat Support</li>
+                    <li>1TB Cloud Storage</li>
+                    <li>Exclusive Pro Templates</li>
+                    <li>Advanced Export Options</li>
+                    <li>Real-time Team Collaboration</li>
+                </ul>
+            </div>
+            <a href="#" class="btn">START NOW</a>
+        </div>
+    </div>
+</body>
+</html>
